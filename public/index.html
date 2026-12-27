@@ -1,26 +1,55 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CRM E-BUILD IA</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #252847;
-      color: #fff;
-      font-family: system-ui, sans-serif;
-      text-align: center;
-    }
-  </style>
-</head>
-<body>
-  <h1>CRM E-BUILD IA</h1>
-  <p>Le site arrive dans quelques minutes.</p>
-</body>
-</html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM E-BUILD IA</title>
+<meta name="claude:search" content="Démo interactive d'un CRM commercial en français : tableau de bord, prospects en liste et en kanban, score sur 100, rappels, tickets, devis, factures, charges et tâches réalisées par l'IA. Les données sont inventées. Interface claire à menu bleu nuit, avec rouge et violet. Autres noms : CRM intelligent, lead scoring, pipeline commercial.">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:light;--navy:#252847;--red:#da162a;--vio:#7367f0;--grn:#28c76f;--bg:light-dark(#f8f8fa,#171930);--card:light-dark(#fff,#232644);--ink:light-dark(#33303f,#e9e8f4);--mut:light-dark(#686475,#aeadc4);--line:light-dark(#e4e3ea,#3a3d61);--viot:light-dark(#5a4ddb,#b1a9ff);--redt:light-dark(#c01224,#ff8390);--grnt:light-dark(#12773d,#5fe39b);--ambt:light-dark(#93500a,#ffbf75);--viob:light-dark(#ebe8fb,#38366c);--redb:light-dark(#fce6e8,#532a41);--grnb:light-dark(#dff6e8,#1f4a45);--ambb:light-dark(#fff0e0,#4d3c3a)}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:28px;font-weight:600;line-height:1.15}h2{font-size:17px;font-weight:600}h3{font-size:15px;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+input,select,textarea{width:100%;min-height:42px;padding:8px 11px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:16px}textarea{min-height:92px;resize:vertical}
+:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.b{min-height:42px;padding:8px 15px;border-radius:6px;border:1px solid var(--line);background:var(--card);font-weight:500}.b:hover{border-color:var(--vio)}.b.p{background:var(--red);border-color:var(--red);color:#fff}.b.v{background:#6256dd;border-color:#6256dd;color:#fff}.b.o{border-color:var(--redt);color:var(--redt)}.b.s{min-height:36px;padding:5px 11px;font-size:14px}.b:disabled{opacity:.5}
+.card{background:var(--card);border-radius:8px;padding:20px;box-shadow:0 2px 10px rgb(37 40 71/.08)}.mut{color:var(--mut)}.sm{font-size:13.5px}
+.g{display:grid;gap:18px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}.grow{flex:1}
+.t{display:inline-block;padding:2px 9px;border-radius:4px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--viob);color:var(--viot)}.t.r{background:var(--redb);color:var(--redt)}.t.g1{background:var(--grnb);color:var(--grnt)}.t.a{background:var(--ambb);color:var(--ambt)}.t.n{background:var(--line);color:var(--ink)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th{text-align:start;font-size:13px;font-weight:600;color:var(--mut);padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.num{font-variant-numeric:tabular-nums}
+label{display:grid;gap:5px;font-size:14px;font-weight:500}.lnk{background:none;border:0;padding:0;color:var(--viot);font-weight:600;text-align:start}.lnk:hover{text-decoration:underline}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100%}
+#side{background:var(--navy);color:#d9d9ea;padding:18px 10px;display:flex;flex-direction:column;gap:3px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.logo{display:flex;gap:10px;align-items:center;color:#fff;font-weight:700;font-size:17px;padding:2px 10px 14px}.logo svg{width:32px;height:32px;flex:none}
+#nav{display:grid;gap:3px;padding-bottom:20px}#nav button{display:flex;gap:12px;align-items:center;min-height:42px;padding:6px 12px 6px 14px;border:0;border-radius:6px;background:none;color:#cfcfe2;text-align:start;width:100%;font-size:15px}#nav button:hover{background:#2f3354}#nav .op{background:#2f3354;color:#e6e6f2}#nav .cv{margin-inline-start:auto;width:17px;height:17px}#nav button.on{background:linear-gradient(90deg,#da162a,#5b54bc);color:#fff;font-weight:600}#nav b{margin-inline-start:auto;background:var(--red);color:#fff;font-size:13px;border-radius:9px;padding:0 7px}#nav .o{width:9px;height:9px;border:1.6px solid currentColor;border-radius:50%;margin:0 6px 0 5px;flex:none}#nav .hd{color:#a9abc9;font-size:13px;padding:14px 14px 4px;margin:0}
+#gear{position:fixed;right:0;top:128px;z-index:6;width:30px;height:44px;padding:0;border:0;border-radius:6px 0 0 6px;background:var(--vio);color:#fff;display:grid;place-items:center}.bell{position:relative;border:0;background:none;width:44px;height:44px;display:grid;place-items:center;flex:none}.bell b{position:absolute;top:1px;right:0;background:var(--red);color:#fff;font-size:13px;line-height:19px;min-width:19px;border-radius:10px;padding:0 4px}
+.dot{width:10px;height:10px;border-radius:50%;background:#ff9f43;flex:none}.dot.ok{background:var(--grn)}.dot.ko{background:var(--red)}.job{display:flex;flex-direction:column;gap:10px}.job p{flex:1}.think{display:flex;gap:12px;align-items:center}.think i{width:20px;height:20px;border-radius:50%;border:3px solid var(--viob);border-top-color:var(--vio);animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}.res{border:1px solid var(--line);border-radius:8px;padding:15px;display:grid;gap:9px}
+#main{padding:16px clamp(14px,2.4vw,30px) 50px;display:grid;gap:18px;align-content:start}
+#top{display:flex;gap:12px;align-items:center;padding:9px 14px;position:relative;z-index:5}#top input{border:0;background:none;flex:1}#top select{width:auto;max-width:190px;min-height:40px;font-size:14px}#burger{display:none;padding:6px 9px}
+#hits{position:absolute;top:100%;left:0;right:0;background:var(--card);box-shadow:0 10px 30px rgb(37 40 71/.25);border-radius:8px;overflow:hidden}#hits button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:9px 16px;border:0;background:none;text-align:start}#hits button:hover{background:var(--viob)}
+#view{display:grid;gap:18px}.kp{grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px}.kp .card{padding:16px;display:grid;gap:3px;align-content:start}.card.g{align-content:start}.kp strong{font-size:27px;font-weight:600;line-height:1.15}.ic{width:36px;height:36px;border-radius:6px;display:grid;place-items:center;margin-bottom:5px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c32{grid-template-columns:3fr 2fr}.li{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.li:last-child{border:0}
+.pipe{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:215px}.pipe button{border:0;background:none;height:100%;display:grid;grid-template-rows:1fr auto;gap:6px;padding:0;text-align:center}.pipe i{align-self:end;display:block;border-radius:5px 5px 0 0;position:relative}.pipe i b{position:absolute;bottom:100%;left:0;right:0;font-style:normal;font-size:17px}.pipe span{font-size:13px;line-height:1.2;height:33px}
+.bar{height:9px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--vio);border-radius:5px}
+.kb{display:grid;grid-template-columns:repeat(7,236px);gap:12px;align-items:start}.col{background:light-dark(#eeedf4,#1e2140);border-radius:8px;padding:10px;display:grid;gap:8px}.col.over{outline:2px dashed var(--vio)}.kc{background:var(--card);border-radius:6px;padding:11px;display:grid;gap:7px;box-shadow:0 1px 4px rgb(37 40 71/.12);cursor:grab}
+.sc{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none}.big{width:92px;height:92px;font-size:32px}
+#ai{position:fixed;inset:0 0 0 auto;width:min(420px,100vw);background:var(--card);box-shadow:-8px 0 40px rgb(20 22 50/.35);z-index:30;display:flex;flex-direction:column}#ai[hidden]{display:none}#aif button{flex:none}#nav button{letter-spacing:-.01em}#msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}.m{padding:10px 14px;border-radius:10px;background:var(--viob);white-space:pre-wrap;overflow-wrap:anywhere;max-width:92%}.m.u{background:var(--navy);color:#fff;align-self:flex-end}
+dialog{border:0;border-radius:10px;padding:22px;width:min(640px,94vw);max-height:90vh;overflow-y:auto;background:var(--card);color:var(--ink)}dialog::backdrop{background:rgb(20 22 50/.55)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;display:flex;gap:14px;align-items:center;z-index:50;box-shadow:0 6px 24px rgb(0 0 0/.35);width:max-content;max-width:92vw}#toast[hidden]{display:none}#toast button{background:none;border:0;color:#fff;text-decoration:underline;font-weight:600;min-height:32px}
+@media(max-width:1000px){.c3,.c32{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){#app{grid-template-columns:minmax(0,1fr)}#side{position:fixed;inset:0 auto 0 0;width:250px;z-index:40;transform:translateX(-102%);visibility:hidden;transition:transform .2s}#side.open{transform:none;visibility:visible;box-shadow:0 0 0 100vw rgb(20 22 50/.5)}#burger{display:block}}
+@media(max-width:700px){.c2{grid-template-columns:minmax(0,1fr)}.pipe{height:auto;grid-template-columns:minmax(0,1fr)}.pipe button{display:grid;grid-template-columns:118px 1fr;grid-template-rows:auto;align-items:center;text-align:start;min-height:34px}.pipe span{order:-1;height:auto}.pipe i{height:20px!important;width:var(--w);border-radius:0 4px 4px 0;align-self:center}.pipe i b{left:calc(100% + 7px);right:auto;bottom:-3px}#top select{max-width:104px;padding-inline:6px}#top{gap:6px;padding:8px}#top .b.v{display:none}#gear{top:auto;bottom:84px;width:44px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0 4px 8.5em}.stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;color:var(--mut);font-size:13.5px}.stack td:empty{display:none}}
+</style>
+<div id="app">
+<aside id="side"><div class="logo"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#da162a"/><path d="M8 22V14M14 22V10M20 22v-6" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="9" r="2.6" fill="#fff"/></svg>CRM E-BUILD IA</div>
+<nav id="nav" aria-label="Menu"></nav>
+</aside>
+<div id="main"><div id="top" class="card"><button id="burger" class="b s" data-a="menu" aria-label="Ouvrir le menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="q" type="search" placeholder="Rechercher un prospect ou un devis" aria-label="Rechercher" autocomplete="off"><select id="role" aria-label="Voir la démo comme"><option>Administrateur</option><option>Responsable commercial</option><option>Commercial</option></select><button class="b v s" data-a="ai">Demander à l'IA</button><button class="bell" data-a="go" data-v="jour" aria-label="Actions à traiter"><svg class="i" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 1 1 12 0v6l2 2H4zM10 21h4"/></svg><b id="bn"></b></button><div id="hits" hidden></div></div>
+<main id="view"></main><p class="sm mut">Données de démonstration : toutes les entreprises, personnes et montants sont inventés.</p></div></div>
+<aside id="ai" hidden aria-label="Assistant IA"><div class="row sp" style="padding:14px 16px;background:var(--navy);color:#fff"><strong>Assistant IA</strong><span id="aist" class="sm"></span><button class="b s" data-a="ai" style="color:var(--ink)">Fermer</button></div><div id="msgs"></div><div style="padding:12px 16px;display:grid;gap:9px"><div class="row" id="sug"></div><form id="aif" class="row" style="flex-wrap:nowrap"><input id="aiq" aria-label="Votre question" placeholder="Votre question" autocomplete="off"><button class="b p">Envoyer</button></form></div></aside>
+<button id="gear" data-a="go" data-v="parametres" aria-label="Paramètres"><svg class="i" viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
