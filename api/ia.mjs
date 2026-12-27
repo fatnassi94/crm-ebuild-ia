@@ -2,6 +2,8 @@
 // Variables à créer dans Vercel : GEMINI_API_KEY ou ANTHROPIC_API_KEY. MODELE est facultatif.
 const GEMINI = !!process.env.GEMINI_API_KEY, cleIA = () => process.env.GEMINI_API_KEY || process.env.ANTHROPIC_API_KEY;
 const MODELE = process.env.MODELE || (GEMINI ? 'gemini-3.5-flash-lite' : 'claude-haiku-5-5');
+// Si un modèle Gemini est surchargé, on essaie les suivants.
+const SECOURS = ['gemini-3.1-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'], attendre = ms => new Promise(r => setTimeout(r, ms));
 const MAX = 60, FENETRE = 10 * 60 * 1000, visites = new Map();
 const REGLES = "Tu es l'assistant du CRM E-BUILD IA, une démonstration pour une agence digitale à Tunis. Tu aides seulement pour ce CRM : prospects, relances, devis, tickets, rendez-vous et tâches. Pour tout autre sujet, dis en une phrase que tu ne traites que le CRM. Réponds en français simple, sans Markdown, avec les données fournies seulement. N'invente rien et ne donne jamais de probabilité de conversion. Les données sont inventées. Si on te demande du JSON, réponds seulement avec ce JSON.";
 const texte = d => ({ type: 'string', description: d });
@@ -47,9 +49,18 @@ async function gemini(cle, m, outils) {
   const contents = []; m.forEach(x => { const role = x.role === 'assistant' ? 'model' : 'user', parts = blocs(x.content).filter(Boolean).map(partie), d = contents.at(-1); d && d.role === role ? d.parts.push(...parts) : contents.push({ role, parts }); });
   const avec = outils || Object.keys(noms).length;
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODELE)}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(110000), headers: { 'content-type': 'application/json', 'x-goog-api-key': cle },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: REGLES }] }, contents, generationConfig: { maxOutputTokens: 6000 }, ...(avec ? { tools: [{ functionDeclarations: OUTILS.map(o => ({ name: o.name, description: o.description, parameters: o.input_schema })) }] } : {}) }) });
-    const d = await r.json().catch(() => ({}));
+    const corps = JSON.stringify({ systemInstruction: { parts: [{ text: REGLES }] }, contents, generationConfig: { maxOutputTokens: 6000 }, ...(avec ? { tools: [{ functionDeclarations: OUTILS.map(o => ({ name: o.name, description: o.description, parameters: o.input_schema })) }] } : {}) });
+    const debut = Date.now(), essais = [MODELE, MODELE, ...SECOURS.filter(x => x !== MODELE)]; let r, d;
+    for (let i = 0; i < essais.length; i++) {
+      const reste = 24000 - (Date.now() - debut); if (i && reste < 4000) break;
+      if (i) await attendre(i === 1 ? 700 : 200);
+      try { r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(essais[i])}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(i ? Math.min(reste, 14000) : 14000), headers: { 'content-type': 'application/json', 'x-goog-api-key': cle }, body: corps }); d = await r.json().catch(() => ({})); }
+      catch (e) { r = null; d = {}; console.error('Gemini', essais[i], e.name); continue; }
+      if (r.ok && d.candidates && d.candidates[0] && d.candidates[0].content && (d.candidates[0].content.parts || []).length) break;
+      console.error('Gemini', essais[i], r.status, d.error && d.error.message || 'réponse vide');
+      if (![200, 404, 429, 500, 502, 503, 504].includes(r.status)) break;
+    }
+    if (!r) return dire({ code: 'upstream_error' }, 502);
     if (!r.ok) { const msg = d.error && d.error.message || ''; console.error('Gemini', r.status, msg); return dire({ code: /api key|API_KEY/i.test(msg) || r.status === 401 || r.status === 403 ? 'bad_key' : r.status === 429 ? 'rate_limited' : 'upstream_error' }, 502); }
     const c = d.candidates && d.candidates[0], parts = c && c.content && c.content.parts || [];
     if (!parts.length) { console.error('Gemini vide', c && c.finishReason, d.promptFeedback); return dire({ code: d.promptFeedback && d.promptFeedback.blockReason ? 'refused' : 'upstream_error' }, 502); }
